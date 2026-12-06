@@ -266,9 +266,6 @@ footer b{letter-spacing:.1em;color:var(--accent)}
 .qt-fc-n{font-size:17px;font-weight:800;margin-bottom:10px}
 .fc-card-body .qt-alg{text-align:left}
 .lo-ref .lo-item .lo-check-dot{display:none}
-.lo-ref .pa-text{font-size:15px;margin:2px 0 12px;font-weight:600;color:var(--ink)}
-.lo-ref .kl-h{font-size:12.5px;font-weight:700;color:var(--ink);margin:14px 0 8px;display:flex;gap:8px;align-items:center}
-.lo-ref .kl-h .kn{width:20px;height:20px;border-radius:50%;background:var(--active-color);color:#fff;font-size:10.5px;display:grid;place-items:center}
 @media(max-width:620px){.qt-head-actions .tag{display:none}}
 
 /* Quick review / analogia */
@@ -481,45 +478,8 @@ footer b{letter-spacing:.1em;color:var(--accent)}
 .fc-done-btn{margin-top:16px;padding:10px 24px;border-radius:9px;background:var(--card);border:1px solid var(--line);cursor:pointer;font-size:13px;font-weight:700;color:var(--accent);transition:all var(--transition)}
 .fc-done-btn:hover{border-color:var(--accent2)}
 
-/* ===== Pyramid view (Minto): storyline do tópico, mensagem central e key lines ===== */
 .mini-btn{flex:none;align-self:center;border:1px solid var(--line);background:var(--card);color:var(--accent);font-size:11px;font-weight:700;padding:5px 13px;border-radius:999px;cursor:pointer}
 .mini-btn:hover{border-color:var(--accent2)}
-.scr{display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:12px;margin:4px 0 14px}
-.scr-c{border:1px solid var(--line);border-radius:11px;padding:12px 14px;background:linear-gradient(145deg,var(--card),var(--chip2))}
-.scr-c .n{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-.scr-c p{font-size:12.5px;line-height:1.5;color:var(--ink2);margin-top:5px}
-.scr-c.res{border-color:color-mix(in srgb,var(--panel-accent) 35%,var(--line));background:color-mix(in srgb,var(--panel-accent) 6%,var(--card))}
-.scr-c.res .n{color:var(--panel-accent)}.scr-c.res p{color:var(--ink);font-weight:600}
-.pyr-lines{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:12px}
-.pl{border:1px solid var(--line);border-radius:11px;padding:12px;display:flex;flex-direction:column;gap:8px;min-width:0}
-.pl-h{display:flex;gap:9px;align-items:flex-start}.pl-h b{font-size:12.5px;line-height:1.35;color:var(--ink)}
-.pl-s{display:flex;flex-direction:column;gap:3px;text-align:left;border:1px solid var(--line2);background:var(--chip2);border-radius:9px;padding:9px 11px;font:inherit;color:inherit;cursor:pointer;transition:border-color .12s,background .12s}
-.pl-s span{font-size:12px;font-weight:700;color:var(--ink)}
-.pl-s em{font-style:normal;font-size:11px;line-height:1.45;color:var(--muted)}
-.pl-s:hover{border-color:color-mix(in srgb,var(--panel-accent) 35%,var(--line))}
-.pl-s.on{border-color:var(--panel-accent);background:color-mix(in srgb,var(--panel-accent) 8%,var(--card))}
-.pl-s.on span{color:var(--panel-accent)}
-.kn{width:22px;height:22px;border-radius:50%;background:var(--panel-accent);color:#fff;font-size:11px;font-weight:800;display:grid;place-items:center;flex:none}
-.pyr-apex{border-top:3px solid var(--panel-accent)}
-.pa-kick{display:flex;align-items:center;gap:8px;font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--panel-accent)}
-.pa-kick svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
-.pa-kick .tag{margin-left:auto;font-size:10px;font-weight:600;letter-spacing:0;text-transform:none;color:var(--muted);background:var(--chip);padding:5px 11px;border-radius:999px;white-space:nowrap}
-.pa-text{font-size:18px;font-weight:700;line-height:1.42;letter-spacing:-.3px;color:var(--ink);margin:10px 0 20px;max-width:1000px}
-.pyr-tree{--stroke:color-mix(in srgb,var(--panel-accent) 35%,var(--line));display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:12px;position:relative;padding-top:22px}
-.pyr-tree::after{content:'';position:absolute;top:-8px;left:50%;height:10px;border-left:1.5px solid var(--stroke)}
-.pyr-tree::before{content:'';position:absolute;top:2px;left:calc(50% / var(--n));right:calc(50% / var(--n));height:12px;border:1.5px solid var(--stroke);border-bottom:none;border-radius:9px 9px 0 0}
-.pt-node{position:relative;display:flex;flex-direction:column;gap:6px;padding:12px 13px;border:1px solid var(--line);border-radius:11px;background:color-mix(in srgb,var(--panel-accent) 5%,var(--card));cursor:pointer;color:inherit;text-decoration:none;transition:transform .15s,border-color .15s;min-width:0}
-.pt-node::before{content:'';position:absolute;top:-9px;left:50%;height:8px;border-left:1.5px solid var(--stroke)}
-.pt-node:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--panel-accent) 45%,var(--line))}
-.pt-t{font-size:12.5px;font-weight:700;line-height:1.38;color:var(--ink)}
-.pt-m{font-size:10.5px;color:var(--muted);margin-top:auto}
-.kl-card{scroll-margin-top:calc(var(--hh,66px) + 12px)}
-.section-head .title-icon.kl-num{font-size:19px;font-weight:800;color:var(--panel-accent)}
-.kl-kick{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--panel-accent);margin-bottom:4px}
-.kl-card h2{font-size:15px;line-height:1.3}
-.tcard .tc-badge{margin-left:auto;font-size:9px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:999px;background:color-mix(in srgb,var(--pc) 12%,var(--card));color:var(--pc)}
-@media(max-width:980px){.scr,.pyr-lines{grid-template-columns:1fr}.pyr-tree{grid-template-columns:1fr 1fr;padding-top:0}.pyr-tree::before,.pyr-tree::after,.pt-node::before{display:none}}
-@media(max-width:620px){.pyr-tree{grid-template-columns:1fr}.pa-text{font-size:16px}.pa-kick .tag{display:none}}
 
 /* ===== Responsivo (mesmos breakpoints do Compass) ===== */
 @media(max-width:1180px){.overview-strip{grid-template-columns:repeat(4,1fr)}.overview-strip .m:nth-child(5){border-left:0}.qs-columns{column-count:2}}
@@ -775,7 +735,6 @@ body.xp-lock{overflow:hidden}
 .formula-highlight{border-left:1px solid var(--line);border-radius:var(--radius-sm)}
 .lo-callout{border-left-width:1px;border-radius:10px}
 .lo-mini-analogy{border-left:1px solid color-mix(in srgb,var(--active-color) 25%,var(--line));border-radius:10px}
-.pyr-apex{border-top:1px solid var(--line)}
 .lo-item.checked::after{display:none}
 .qt-table tr.checked td:first-child{box-shadow:none}
 .lo-icon-card[style*="border-top"]{border-top:1px solid var(--line)!important}
@@ -945,7 +904,6 @@ body.xp-lock .gl-toasts{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
   <symbol id="cic-formula" viewBox="0 0 24 24"><path d="M4 7h6M4 12h8M4 17h6M17 3l-4 9h6l-4 9"/></symbol>
   <symbol id="cic-cards" viewBox="0 0 24 24"><rect x="2.5" y="3.5" width="19" height="13" rx="2"/><path d="M8 20.5h8M12 16.5v4"/></symbol>
   <symbol id="cic-progress" viewBox="0 0 24 24"><path d="M5 20V13h3v7M11 20V7h3v13M17 20V3h3v17"/></symbol>
-  <symbol id="cic-pyramid" viewBox="0 0 24 24"><path d="M12 3.2 21.5 20H2.5z"/><path d="M7.4 11.6h9.2M5 15.9h14"/></symbol>
   <symbol id="cic-ex" viewBox="0 0 24 24"><path d="M10 6.5h10M10 12h10M10 17.5h10"/><path d="M3.5 6.5l1.6 1.6 2.6-3M3.5 12l1.6 1.6 2.6-3M3.5 17.5l1.6 1.6 2.6-3"/></symbol>
 </defs></svg>
 <header>
@@ -1971,70 +1929,6 @@ const QSTYLES=/*QS-DATA*/{
 }/*/QS-DATA*/;
 
 // ═══ STATE ═══
-// ═══ PYRAMID PRINCIPLE (Minto) — piloto: Equity Valuation ═══
-// topic: Situation → Complication → Resolution (governing thought) + key lines agrupando as seções
-// sections: governing thought da seção + 2–4 key lines (MECE); cada LO (índice em CONTENT) aparece em exatamente uma key line
-const PYRAMID={
-equity:{
- topic:{
-  situation:'Every equity valuation compares an estimate of intrinsic value with the market price; the gap between the two is the investment opportunity.',
-  complication:'The curriculum offers many models — dividends, free cash flow, residual income, multiples, private-company methods — and each gives a different number when cash flows, discount rates and growth are not matched consistently.',
-  governing:'Equity value is the present value of what owners can expect to receive: every model is the same discounting logic applied to a different definition of cash flow, so the skill is matching model, cash flow and discount rate to the company.',
-  lines:[
-   {title:'Frame the problem first — which definition of value, for what purpose, and which approach fits the company',sections:['eq-process']},
-   {title:'Absolute models are one identity seen through three cash-flow lenses: dividends, free cash flow and residual income',sections:['ddm','fcf','residual']},
-   {title:'Relative and private-company valuation reuse the same fundamentals, adjusted for comparability, control and liquidity',sections:['multiples','private']}
-  ]
- },
- sections:{
-  'eq-process':{
-   governing:'Valuation estimates intrinsic value under the right definition of value; the model is then chosen to fit the company\'s cash flows and the purpose of the analysis.',
-   lines:[
-    {title:'Intrinsic value is the anchor, and mispricing is the gap between it and the market price',why:'Define value first — intrinsic, going-concern or liquidation, fair market or investment value — before running any model.',los:[0,1,2]},
-    {title:'The purpose of the valuation and the industry context shape the analysis',why:'Stock selection, M&A, fairness opinions or private transactions call for different emphases; industry and competitive analysis feeds every forecast.',los:[3,4]},
-    {title:'The model follows the company: absolute or relative, whole or sum of the parts',why:'Choose based on dividend predictability, FCF stability, earnings quality, peer comparability and data — and value conglomerates segment by segment.',los:[5,6,7]}
-   ]},
-  'ddm':{
-   governing:'A share is worth the present value of its expected dividends; the craft is matching the growth pattern — constant, two-stage, H-model or three-stage — to the company\'s life cycle while keeping r > g.',
-   lines:[
-    {title:'Dividends are the right cash flow when they reflect the capacity to pay',why:'Compare dividends, FCF and residual income as DCF inputs, then discount dividends over single or multiple holding periods.',los:[0,1]},
-    {title:'With constant growth, D₁, r and g determine value, P/E and PVGO — and g must be sustainable',why:'Gordon growth (and its g = 0 case, perpetual preferred stock), justified P/Es, PVGO and sustainable growth g = b × ROE all come from the same three inputs.',los:[2,3,4,6,7,15]},
-    {title:'When growth changes over time, multistage models follow the company\'s life cycle',why:'Growth, transition and maturity phases map to two-stage, H-model, three-stage and spreadsheet models; the terminal value often dominates the result.',los:[10,11,12,13,14]},
-    {title:'Run the model backwards to read the market and make the call',why:'Solve for implied growth or required return, then compare the DDM value with price to judge over-, fair or undervaluation.',los:[5,8,9]}
-   ]},
-  'fcf':{
-   governing:'Free cash flow valuation values what the business can distribute, not what it chooses to pay: FCFF at WACC values the firm, FCFE at r values the equity, and the two must reconcile.',
-   lines:[
-    {title:'Pick the claim being valued — FCFF for all capital providers, FCFE for owners',why:'FCFE takes a control perspective and is preferred over the DDM when dividends do not reflect the capacity to pay.',los:[0,1,6]},
-    {title:'Free cash flow is built from accounting numbers, and net income or EBITDA are not substitutes for it',why:'Adjust NI, EBIT, EBITDA or CFO for non-cash charges, after-tax interest, and fixed- and working-capital investment.',los:[2,3,7]},
-    {title:'Forecasts must separate operating cash flow from financing decisions',why:'Dividends, buybacks and new issues do not change FCFF or FCFE; changes in leverage shift FCFE through net borrowing.',los:[4,5]},
-    {title:'Value through stages and a terminal value, then stress-test before making the call',why:'Choose single-, two- or three-stage models, estimate terminal value by Gordon growth or multiples, run sensitivity on g and the discount rate, then judge mispricing.',los:[8,9,10,11,12]}
-   ]},
-  'multiples':{
-   governing:'A multiple is a compressed DCF: justify it with fundamentals (r, g, ROE, payout), and compare it with peers only after controlling for those same fundamentals.',
-   lines:[
-    {title:'Justified multiples come from the same inputs as a DCF',why:'Forecasted fundamentals give justified P/E, P/B and P/S from r, g, payout and ROE — or a predicted P/E from cross-sectional regression — and multiples can set a terminal value.',los:[0,1,6,7,8,10]},
-    {title:'Choose the right multiple and clean its inputs',why:'Each price or EV multiple has a rationale and drawbacks; normalize EPS over the cycle, use E/P when earnings are negative, and know which cash-flow definition sits in the denominator.',los:[2,3,4,5,13,14]},
-    {title:'Comparables are informative only after adjusting for growth, risk and averaging bias',why:'Use PEG with care, prefer the harmonic mean or median of peer multiples, account for cross-border accounting differences and momentum, then judge relative mispricing.',los:[9,11,12,15,16,17]}
-   ]},
-  'residual':{
-   governing:'A company is worth its book value plus the present value of the profits it earns above the cost of equity — value is created only when ROE exceeds r.',
-   lines:[
-    {title:'Residual income is economic profit: net income minus a charge for equity capital',why:'RI, EVA and MVA all measure returns above the cost of capital; ROE, r and book value are the fundamental determinants.',los:[0,1,3]},
-    {title:'Value equals book value plus the PV of future residual income, which ties directly to justified P/B',why:'Single- and multistage RI models, the growth rate implied by market P/B, and the persistence of continuing RI at the horizon drive the estimate.',los:[2,4,5,6,7]},
-    {title:'RI recognizes value early — useful when FCF is negative, but only as good as the accounting',why:'Compare RI with DDM and FCF models, weigh its strengths and weaknesses, and adjust for clean-surplus violations and accounting distortions.',los:[8,9,10]}
-   ]},
-  'private':{
-   governing:'Private companies are valued with the same three approaches as public ones, but earnings, the discount rate and the final value must each be adjusted for control, liquidity and information gaps.',
-   lines:[
-    {title:'Context comes first: private firms differ in liquidity, information and ownership, and the purpose changes the focus',why:'Transactions, compliance (tax, financial reporting) and litigation each call for a different emphasis and definition of value.',los:[0,1]},
-    {title:'Normalize the inputs: owner-adjusted earnings and a build-up discount rate',why:'Adjust for owner compensation, related-party and non-recurring items; build the required return from CAPM or the build-up method plus size, company-specific and illiquidity premiums.',los:[2,3,4]},
-    {title:'Apply the income, market or asset-based approach, then adjust for control and marketability',why:'Choose the approach that fits the company, value it, and apply control premiums, DLOC and DLOM consistently with the basis of the estimate.',los:[5,6,7,8]}
-   ]}
- }
-}
-};
-
 let currentTopic=null,currentSubtopic=0,quickReviewOn=false,checkedQT={},darkMode=false,showQuicksheet=false;
 const qtList=(t,st)=>QSTYLES[t.id+'|'+st.id]||[];
 const topicQT=t=>t.subtopics.reduce((s,st)=>s+qtList(t,st).length,0);
@@ -2109,7 +2003,7 @@ function renderWelcome(el){
   const d=Object.keys(checkedQT).length,p=pctOf(d,totalQT),nSec=TOPICS.reduce((s,t)=>s+t.subtopics.length,0);
   const fcs=fcGlobalStats(),nForm=Object.values(SECTION_STATS).reduce((s,x)=>s+(x.formulas||0),0);
   const strip=`<div class="overview-strip">${metric('Overall progress',p+'%')}${metric('Topics',TOPICS.length)}${metric('Sections',nSec)}${metric('Question styles',totalQT)}${metric('Completed',d)}${metric('Flashcards',fcs.totalCards)}${metric('Formulas',nForm)}</div>`;
-  const tiles=TOPICS.map((t,i)=>{const lc=topicQT(t),ch=countChecked(t);return `<button class="tcard fade-in" style="--pc:${t.color};animation-delay:${i*0.03}s" onclick="selectTopic(${i})"><span class="tc-top"><span class="tc-ic">${ic(TOPIC_ICON[t.id])}</span><span class="tc-n">Topic ${t.num}</span>${PYRAMID[t.id]?'<span class="tc-badge">Pyramid</span>':''}</span><span class="tc-t">${t.name}</span><span class="tc-m">${t.subtopics.length} sections · ${lc} styles</span><span class="tc-bar"><i style="width:${pctOf(ch,lc)}%"></i></span></button>`;}).join('');
+  const tiles=TOPICS.map((t,i)=>{const lc=topicQT(t),ch=countChecked(t);return `<button class="tcard fade-in" style="--pc:${t.color};animation-delay:${i*0.03}s" onclick="selectTopic(${i})"><span class="tc-top"><span class="tc-ic">${ic(TOPIC_ICON[t.id])}</span><span class="tc-n">Topic ${t.num}</span></span><span class="tc-t">${t.name}</span><span class="tc-m">${t.subtopics.length} sections · ${lc} styles</span><span class="tc-bar"><i style="width:${pctOf(ch,lc)}%"></i></span></button>`;}).join('');
   const prog=TOPICS.map((t,i)=>{const lc=topicQT(t),ch=countChecked(t);return `<div class="vrow" style="--pc:${t.color}" onclick="selectTopic(${i})"><span class="vn">${t.name}</span><span class="vv">${ch}/${lc}</span><span class="vd">${t.subtopics.length} sections · ${pctOf(ch,lc)}% studied</span><span class="vbar"><i style="width:${pctOf(ch,lc)}%"></i></span></div>`;}).join('');
   const tools=`<div class="steps">
     <button class="step" style="--pc:#2E63A7" onclick="toggleQuickReview()"><span class="n">01 · Quick Review Mode</span><b>Condensed key points</b><p>Shows the quick-review bullets at the top of every section — a fast pass through each topic.</p><span class="st${quickReviewOn?' on':''}">${quickReviewOn?'On':'Off'}</span></button>
@@ -2134,7 +2028,6 @@ function topicTop(t,st,data){
   const nCon=ss?(ss.conceptList?ss.conceptList.length:ss.concepts):null;
   return `${crumbs([['Home','goHome()'],['CFA Level II','goHome()'],[t.name,`selectTopic(${currentTopic})`],[st.name]])}
   <div class="overview-hero"><div class="hero-logo topic"><div>${ic(TOPIC_ICON[t.id],'hl-ic')}<div class="hl-num">TOPIC ${t.num}</div></div></div><div class="hero-copy"><div class="kick">Topic ${t.num}</div><h1>${t.name}</h1><p>${t.subtopics.length} sections · ${lc} question styles · ${ch} studied</p></div><div class="hero-prog"><div class="l">Topic progress</div><div class="v">${pctOf(ch,lc)}%</div><div class="bar"><i style="width:${pctOf(ch,lc)}%"></i></div></div></div>
-  ${topicStory(t)}
   <div class="subtabs">${t.subtopics.map((s,j)=>`<button class="${j===currentSubtopic?'on':''}" onclick="selectSubtopic(${j})">${s.name}</button>`).join('')}</div>
   ${exJumpBar(t,st)}<div class="msbar">${metric('Section',`${currentSubtopic+1} of ${t.subtopics.length}`)}${metric('Question styles',nLO)}${metric('Studied',`${sc}/${nLO}`)}${metric('Algorithm steps',nSteps||'—')}${metric('Formulas',ss?ss.formulas:'—')}${metric('Styles in topic',`${ch}/${lc}`)}</div>`;
 }
@@ -2254,12 +2147,7 @@ function loRefCard(t,st,data){
   if(!loRefOpen)return `<div class="card lo-ref">${head}</div>`;
   if(!data)return `<div class="card lo-ref">${head}<ul class="lo-list">${Array.from({length:st.los},(_,i)=>loItem(t,st,i,`Learning Outcome ${i+1} — content coming soon`,null)).join('')}</ul></div>`;
   const item=i=>loItem(t,st,i,data.los[i].title,stripHtml(data.los[i].explanation).slice(0,120)+'…');
-  const pyr=pyrFor(t,st);
-  if(!pyr)return `<div class="card lo-ref">${head}<ul class="lo-list">${data.los.map((_,i)=>item(i)).join('')}</ul></div>`;
-  const lines=pyr.lines.map(l=>({...l,los:l.los.filter(i=>i<data.los.length)}));
-  const placed=new Set(lines.flatMap(l=>l.los)),rest=data.los.map((_,i)=>i).filter(i=>!placed.has(i));
-  if(rest.length)lines.push({title:'Other Learning Outcomes',los:rest});
-  return `<div class="card lo-ref">${head}<div class="pa-text">${pyr.governing}</div>${lines.map((l,k)=>`<div class="kl-h"><span class="kn">${k+1}</span>${l.title}</div><ul class="lo-list">${l.los.map(item).join('')}</ul>`).join('')}</div>`;
+  return `<div class="card lo-ref">${head}<ul class="lo-list">${data.los.map((_,i)=>item(i)).join('')}</ul></div>`;
 }
 
 function renderRich(el,key,t,st,data){
@@ -2273,21 +2161,6 @@ function renderRich(el,key,t,st,data){
   </div>`;
 }
 
-// ═══ PYRAMID (Minto): storyline do tópico no topo; a pirâmide por seção vive no material de referência ═══
-function pyrFor(t,st){const p=PYRAMID[t.id];return p&&p.sections?p.sections[st.id]||null:null;}
-let pyrStoryOpen=true;
-function togglePyrStory(){pyrStoryOpen=!pyrStoryOpen;renderContent();}
-function topicStory(t){
-  const p=PYRAMID[t.id];if(!p||!p.topic)return '';
-  const tp=p.topic,secIdx=id=>t.subtopics.findIndex(s=>s.id===id);
-  const body=pyrStoryOpen?`<div class="scr">
-      <div class="scr-c"><span class="n">Situation</span><p>${tp.situation}</p></div>
-      <div class="scr-c"><span class="n">Complication</span><p>${tp.complication}</p></div>
-      <div class="scr-c res"><span class="n">Resolution · governing thought</span><p>${tp.governing}</p></div>
-    </div>
-    <div class="pyr-lines" style="--n:${tp.lines.length}">${tp.lines.map((l,k)=>`<div class="pl"><div class="pl-h"><span class="kn">${k+1}</span><b>${l.title}</b></div>${l.sections.map(id=>{const j=secIdx(id);if(j<0)return '';const s=t.subtopics[j],sp=p.sections[id];return `<button class="pl-s${j===currentSubtopic?' on':''}" onclick="selectSubtopic(${j})"><span>${s.name}</span>${sp?`<em>${sp.governing}</em>`:''}</button>`;}).join('')}</div>`).join('')}</div>`:'';
-  return `<div class="card pyr-story"><div class="section-head"><span class="title-icon">${ic('cic-pyramid')}</span><div class="head-copy"><h2>Topic storyline — ${t.name}</h2><div class="cap">Situation → Complication → Resolution, with the sections grouped under the key lines that support it.</div></div><button class="mini-btn" onclick="togglePyrStory()">${pyrStoryOpen?'Hide':'Show'}</button></div>${body}</div>`;
-}
 function renderPlaceholder(el,t,st){
   el.innerHTML=`<div class="fade-in">${topicTop(t,st,null)}
   <div class="card quick-review-box ${quickReviewOn?'visible':''}">${cardHead('cic-bolt','Quick Review — '+st.name,null,'Quick Review Mode')}<ul class="qr-bullets"><li>Content coming soon.</li></ul></div>
