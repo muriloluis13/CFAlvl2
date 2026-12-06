@@ -783,6 +783,13 @@ body.xp-lock{overflow:hidden}
 
 .steps{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
 /*EX-CSS-END*/
+/*SYNC-CSS-BEGIN*/
+.pxbadge .pxb-dot{transition:background .3s,box-shadow .3s}
+.pxbadge .pxb-dot[data-sync="pend"]{background:#C9922E;box-shadow:0 0 0 3px rgba(201,146,46,.18)}
+.pxbadge .pxb-dot[data-sync="off"]{background:#8A97AB;box-shadow:0 0 0 3px rgba(138,151,171,.2)}
+#syPill{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 70px);transform:translate(-50%,-150%);opacity:0;z-index:10000;padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink2);font-family:inherit;font-size:12.5px;font-weight:600;line-height:1.2;white-space:nowrap;box-shadow:var(--shadow);pointer-events:none;transition:transform .25s ease,opacity .25s ease}
+#syPill.on{transform:translate(-50%,0);opacity:1}
+/*SYNC-CSS-END*/
 </style>
 </head>
 <body>
@@ -3314,6 +3321,107 @@ document.addEventListener('keydown',e=>{
 });
 
 /*EX-JS-END*/
+/*SYNC-BEGIN*/
+// Progress sync: exercises (EXST), studied styles (checkedQT) and flashcards (fcState)
+// are kept in localStorage and merged with /api/progress (Upstash Redis on Vercel).
+// Every item carries a timestamp; on conflict the most recent change wins.
+const SY_QT='cfaL2.qt.v1',SY_FC='cfaL2.fc.v1',SY_ON=/^https?:$/.test(location.protocol);
+if(!EXST.d)EXST.d={};
+let QTM=(function(){try{const o=JSON.parse(localStorage.getItem(SY_QT)||'{}');return o&&typeof o==='object'?o:{};}catch(e){return {};}})();
+Object.keys(QTM).forEach(k=>{if(QTM[k]&&QTM[k].v)checkedQT[k]=true;});
+try{const f=JSON.parse(localStorage.getItem(SY_FC)||'{}');Object.keys(f||{}).forEach(k=>{fcState[k]=f[k];});}catch(e){}
+
+function syLocalQt(){try{localStorage.setItem(SY_QT,JSON.stringify(QTM));}catch(e){}}
+function syFcDoc(){const o={};Object.keys(fcState).forEach(k=>{const s=fcState[k];if(s&&s.lastReview)o[k]=s;});return o;}
+function syLocalFc(){try{localStorage.setItem(SY_FC,JSON.stringify(syFcDoc()));}catch(e){}}
+function syDoc(){return {v:1,ex:{a:EXST.a,d:EXST.d,last:EXST.last},qt:QTM,fc:syFcDoc()};}
+
+// Same rules as merge() in api/progress.js
+function syMerge(A,B){
+  const n=x=>typeof x==='number'&&isFinite(x)?x:0,o=x=>x&&typeof x==='object'&&!Array.isArray(x)?x:{};
+  const out={v:1,ex:{a:{},d:{},last:null},qt:{},fc:{}};
+  [A,B].forEach(S=>{S=o(S);const ex=o(S.ex);
+    Object.entries(o(ex.d)).forEach(([id,t])=>{out.ex.d[id]=Math.max(n(out.ex.d[id]),n(t));});
+    Object.entries(o(ex.a)).forEach(([id,r])=>{if(r&&typeof r==='object'&&(!out.ex.a[id]||n(r.t)>n(out.ex.a[id].t)))out.ex.a[id]=r;});
+    Object.entries(o(S.qt)).forEach(([k,r])=>{if(r&&typeof r==='object'&&(!out.qt[k]||n(r.t)>n(out.qt[k].t)))out.qt[k]=r;});
+    Object.entries(o(S.fc)).forEach(([k,r])=>{if(r&&typeof r==='object'&&(!out.fc[k]||n(r.lastReview)>n(out.fc[k].lastReview)))out.fc[k]=r;});
+    if(ex.last&&typeof ex.last==='object'&&(!out.ex.last||n(ex.last.t)>n(out.ex.last.t)))out.ex.last=ex.last;
+  });
+  Object.entries(out.ex.d).forEach(([id,t])=>{if(out.ex.a[id]&&n(out.ex.a[id].t)<=n(t))delete out.ex.a[id];});
+  return out;
+}
+
+// Applies a remote document; returns true when something visible changed.
+function syApply(remote){
+  const before=JSON.stringify(syDoc()),m=syMerge(syDoc(),remote);
+  EXST.a=m.ex.a;EXST.d=m.ex.d;EXST.last=m.ex.last;
+  QTM=m.qt;Object.keys(checkedQT).forEach(k=>{if(!(QTM[k]&&QTM[k].v))delete checkedQT[k];});
+  Object.keys(QTM).forEach(k=>{if(QTM[k].v)checkedQT[k]=true;});
+  Object.keys(m.fc).forEach(k=>{fcState[k]=m.fc[k];});
+  syExSave();syLocalQt();syLocalFc();
+  return JSON.stringify(syDoc())!==before;
+}
+function syRender(){
+  if(document.querySelector('#xpOverlay.open,#fcOverlay.open,#peekOverlay.open'))return;
+  try{render();}catch(e){}
+}
+
+// Status: dot in the desktop header + a short pill (works on mobile too)
+let syTimer=null,syBusy=false,syDirty=false,syPillT=null;
+function syStatus(s,msg){
+  const dot=document.querySelector('.pxbadge .pxb-dot');
+  if(dot){dot.dataset.sync=s;dot.title=s==='ok'?'Progresso sincronizado':s==='pend'?'Sincronizando…':'Offline — progresso salvo neste aparelho';}
+  if(!msg)return;
+  let p=document.getElementById('syPill');
+  if(!p){p=document.createElement('div');p.id='syPill';p.setAttribute('role','status');document.body.appendChild(p);}
+  p.textContent=msg;p.dataset.s=s;p.classList.add('on');
+  clearTimeout(syPillT);syPillT=setTimeout(()=>p.classList.remove('on'),s==='off'?4000:1800);
+}
+function syQueue(){if(!SY_ON)return;syDirty=true;syStatus('pend');clearTimeout(syTimer);syTimer=setTimeout(syPush,1500);}
+let syFirst=true,syWasOff=false;
+async function syPush(){
+  if(!SY_ON)return;
+  if(syBusy){clearTimeout(syTimer);syTimer=setTimeout(syPush,800);return;}
+  syBusy=true;syDirty=false;clearTimeout(syTimer);
+  try{
+    const r=await fetch('/api/progress',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(syDoc()),cache:'no-store'});
+    if(!r.ok)throw new Error('HTTP '+r.status);
+    const changed=syApply(await r.json());
+    if(changed)syRender();
+    syStatus(syDirty?'pend':'ok',(changed&&syFirst)||syWasOff?'Progresso sincronizado':'');
+    syFirst=false;syWasOff=false;
+  }catch(e){
+    syDirty=true;syStatus('off',syWasOff?'':'Offline — salvo neste aparelho');syWasOff=true;
+  }finally{syBusy=false;}
+  if(syDirty&&!syWasOff){clearTimeout(syTimer);syTimer=setTimeout(syPush,1500);}
+}
+
+// Hooks into the existing state changes
+const syExSave=exSave;
+exSave=function(){if(EXST.last&&!EXST.last.t)EXST.last.t=Date.now();syExSave();syQueue();};
+exReset=function(k){
+  if(!confirm('Apagar todas as respostas registradas nesta seção?'))return;
+  const now=Date.now();
+  Object.keys(EXST.a).forEach(q=>{if(q.startsWith(k+'#')){delete EXST.a[q];EXST.d[q]=now;}});
+  exSave();render();
+};
+function syQtMark(k){QTM[k]={v:checkedQT[k]?1:0,t:Date.now()};syLocalQt();syQueue();}
+const syToggleLO=toggleLO;
+toggleLO=function(key){syToggleLO(key);syQtMark(key);};
+const syTogglePeek=togglePeekCheck;
+togglePeekCheck=function(){const qt=peekMode==='qt',k=`${peekTopicId}|${peekSubId}|${peekLoIdx}`;syTogglePeek();if(qt)syQtMark(k);};
+const syFcReview=fcReview;
+fcReview=function(p,i,q){syFcReview(p,i,q);syLocalFc();syQueue();};
+
+if(SY_ON){
+  syPush();
+  document.addEventListener('visibilitychange',()=>{
+    if(document.visibilityState==='visible')syPush();
+    else if(syDirty&&navigator.sendBeacon){try{navigator.sendBeacon('/api/progress',new Blob([JSON.stringify(syDoc())],{type:'application/json'}));syDirty=false;}catch(e){}}
+  });
+  window.addEventListener('online',syPush);
+}
+/*SYNC-END*/
 render();
 </script>
 </body>
